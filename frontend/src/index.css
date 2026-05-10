@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.glass-card {
+  @apply rounded-2xl border border-blue-900/40 bg-slate-900/60 shadow-card backdrop-blur transition duration-300 hover:border-blue-500/60;
+}
