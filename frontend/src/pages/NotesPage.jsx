@@ -37,20 +37,29 @@ const NotesPage = () => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold">Shared Notes</h2>
-      <form className="glass-card grid gap-3 p-4 md:grid-cols-4" onSubmit={uploadNote}>
-        <input className="rounded-lg bg-slate-800 p-2" placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        <input className="rounded-lg bg-slate-800 p-2" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />
-        <input type="file" className="rounded-lg bg-slate-800 p-2 text-sm" accept=".pdf,.doc,.docx,.txt" onChange={(e) => setForm({ ...form, file: e.target.files[0] })} />
-        <button className="rounded-lg bg-blue-600 px-4 py-2">Upload</button>
+      <h2 className="text-2xl font-bold text-blue-900">Shared Notes</h2>
+      <form className="glass-card grid gap-3 border-blue-100 p-4 md:grid-cols-4" onSubmit={uploadNote}>
+        <input className="rounded-lg border border-blue-200 bg-white p-2 text-blue-950 placeholder:text-blue-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+        <input className="rounded-lg border border-blue-200 bg-white p-2 text-blue-950 placeholder:text-blue-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />
+        <input type="file" className="rounded-lg border border-blue-200 bg-blue-50/50 p-2 text-sm file:mr-2 file:rounded file:border-0 file:bg-brand-600 file:px-2 file:py-1 file:text-white" accept=".pdf,.doc,.docx,.txt" onChange={(e) => setForm({ ...form, file: e.target.files[0] })} />
+        <button type="submit" className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700">Upload</button>
       </form>
-      <input className="w-full rounded-xl bg-slate-800 p-3" placeholder="Search notes by title or subject..." value={search} onChange={(e) => setSearch(e.target.value)} onKeyUp={() => loadNotes(search)} />
+      <input
+        className="w-full rounded-xl border border-blue-200 bg-white p-3 text-blue-950 placeholder:text-blue-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+        placeholder="Search notes by title or subject..."
+        value={search}
+        onChange={(e) => {
+          const value = e.target.value;
+          setSearch(value);
+          loadNotes(value);
+        }}
+      />
       <div className="grid gap-4 md:grid-cols-2">
         {notes.map((note) => (
-          <div key={note._id} className="glass-card p-4">
-            <h3 className="font-semibold">{note.title}</h3>
-            <p className="text-sm text-blue-300">{note.subject}</p>
-            <a className="mt-3 inline-block rounded-lg bg-slate-800 px-3 py-2 text-sm hover:bg-slate-700" href={`${fileBase}${note.fileUrl}`} target="_blank" rel="noreferrer">
+          <div key={note._id} className="glass-card border-blue-100 p-4">
+            <h3 className="font-semibold text-blue-950">{note.title}</h3>
+            <p className="text-sm text-brand-600">{note.subject}</p>
+            <a className="mt-3 inline-block rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-900 hover:bg-blue-100" href={`${fileBase}${note.fileUrl}`} target="_blank" rel="noreferrer">
               Download Note
             </a>
           </div>

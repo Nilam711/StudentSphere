@@ -12,12 +12,14 @@ import AttemptQuizPage from "./pages/AttemptQuizPage";
 import QuizResultsPage from "./pages/QuizResultsPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import ProfilePage from "./pages/ProfilePage";
+import RoomJoinPage from "./pages/RoomJoinPage";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   return (
     <Routes>
+      <Route path="/join-room/:roomId" element={<RoomJoinPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route

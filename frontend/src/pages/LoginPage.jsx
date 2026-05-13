@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 
@@ -9,13 +9,16 @@ const LoginPage = () => {
   const { login } = useAuth();
   const { pushToast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await login(formData);
       pushToast({ type: "success", message: "Login successful. Welcome back!" });
-      navigate("/");
+      const next = searchParams.get("next");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//");
+      navigate(safeNext ? next : "/", { replace: true });
     } catch (err) {
       const message = err.response?.data?.message || "Login failed";
       setError(message);
@@ -42,7 +45,17 @@ const LoginPage = () => {
         />
         <button className="w-full rounded-lg bg-blue-600 p-3 font-semibold hover:bg-blue-700">Login</button>
         <p className="text-sm text-slate-300">
-          New user? <Link className="text-blue-400" to="/signup">Create account</Link>
+          New user?{" "}
+          <Link
+            className="text-blue-400"
+            to={
+              searchParams.get("next")
+                ? `/signup?next=${encodeURIComponent(searchParams.get("next"))}`
+                : "/signup"
+            }
+          >
+            Create account
+          </Link>
         </p>
       </form>
     </div>

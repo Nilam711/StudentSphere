@@ -1,4 +1,6 @@
 const Note = require("../models/Note");
+const { isDbConnected } = require("../utils/dbState");
+const { addDemoNote, getDemoNotes } = require("../utils/devStore");
 
 const uploadNote = async (req, res) => {
   const { title, subject } = req.body;
@@ -7,6 +9,18 @@ const uploadNote = async (req, res) => {
   }
 
   const fileUrl = `/uploads/${req.file.filename}`;
+
+  if (!isDbConnected()) {
+    const note = addDemoNote({
+      title,
+      subject,
+      fileUrl,
+      uploadedById: req.user._id,
+      uploadedByName: req.user.name
+    });
+    return res.status(201).json(note);
+  }
+
   const note = await Note.create({
     title,
     subject,
@@ -18,6 +32,9 @@ const uploadNote = async (req, res) => {
 };
 
 const getNotes = async (req, res) => {
+  if (!isDbConnected()) {
+    return res.status(200).json(getDemoNotes(req.query.search || ""));
+  }
   const search = req.query.search || "";
   const query = {
     $or: [

@@ -13,12 +13,22 @@ const ProfilePage = () => {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      const { data } = await api.get("/profile");
-      setProfile(data);
-      setForm({ name: data.name, bio: data.bio, studyHours: data.studyHours, streak: data.streak, avatar: null });
+      try {
+        const { data } = await api.get("/profile");
+        setProfile(data);
+        setForm({
+          name: data.name,
+          bio: data.bio,
+          studyHours: data.studyHours,
+          streak: data.streak,
+          avatar: null
+        });
+      } catch (error) {
+        pushToast({ type: "error", message: "Unable to load profile" });
+      }
     };
     fetchProfile();
-  }, []);
+  }, [pushToast]);
 
   const updateProfile = async (e) => {
     e.preventDefault();
@@ -45,7 +55,15 @@ const ProfilePage = () => {
     <div className="space-y-6">
       <h2 className="text-2xl font-bold">Profile</h2>
       <div className="glass-card flex items-center gap-4 p-4">
-        <img className="h-20 w-20 rounded-full object-cover" src={profile.avatar.startsWith("http") ? profile.avatar : `${fileBase}${profile.avatar}`} alt="avatar" />
+        <img
+          className="h-20 w-20 rounded-full object-cover"
+          src={
+            typeof profile.avatar === "string" && profile.avatar.startsWith("http")
+              ? profile.avatar
+              : `${fileBase}${profile.avatar || ""}`
+          }
+          alt="avatar"
+        />
         <div>
           <h3 className="text-lg font-semibold">{profile.name}</h3>
           <p className="text-sm text-slate-300">{profile.bio}</p>

@@ -1,7 +1,24 @@
 const QuizAttempt = require("../models/QuizAttempt");
 const Room = require("../models/Room");
+const { isDbConnected } = require("../utils/dbState");
+const { listDemoRooms } = require("../utils/devStore");
 
 const getAnalytics = async (req, res) => {
+  if (!isDbConnected()) {
+    const demoRoomList = listDemoRooms();
+    const activeRooms = demoRoomList.filter((r) =>
+      r.participants.some((p) => String(p._id) === String(req.user._id))
+    ).length;
+    return res.status(200).json({
+      totalStudyHours: req.user.studyHours || 0,
+      streak: req.user.streak || 1,
+      productivityScore: 0,
+      totalQuizzes: 0,
+      avgQuizScore: 0,
+      activeRooms,
+      weeklyProductivity: []
+    });
+  }
   const quizAttempts = await QuizAttempt.find({ user: req.user._id });
   const totalQuizzes = quizAttempts.length;
   const avgQuizScore =
